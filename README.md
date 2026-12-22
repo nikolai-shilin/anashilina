@@ -9,4 +9,9 @@ npm run dev
 
 - Ссылка для кнопок «Записаться», список «для кого» и вопросы: `lib/site.ts`
 - Остальные тексты: `app/page.tsx`
-- Фотографии: `assets/`. Море (`sea.jpg`) увеличено из макета; чтобы получить полную резкость, замените файл оригиналом с тем же именем.
+- Фотографии: `assets/`
+
+Море снято фотографами Unsplash ([лицензия](https://unsplash.com/license)), цвета подогнаны под макет:
+
+- `sea-sunset.jpg`: [Aaron Burden](https://unsplash.com/photos/body-of-water-TcX8xJPX2p4)
+- `sea-evening.jpg`: [Alexander Milano](https://unsplash.com/photos/body-of-water-during-daytime-bthou5T-paQ)

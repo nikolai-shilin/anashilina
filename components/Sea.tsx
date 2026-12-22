@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef } from "react";
-import sea from "@/assets/sea.jpg";
 
 const VERTEX = `#version 300 es
 in vec2 position;
@@ -152,9 +151,9 @@ function animateWater(canvas: HTMLCanvasElement, photo: HTMLImageElement) {
   };
 }
 
-type Props = { sizes: string; preload?: boolean };
+type Props = { photo: StaticImageData; sizes: string; preload?: boolean };
 
-export function Sea({ sizes, preload = false }: Props) {
+export function Sea({ photo, sizes, preload = false }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
 
@@ -186,7 +185,7 @@ export function Sea({ sizes, preload = false }: Props) {
     <div className="sea" aria-hidden="true">
       <Image
         ref={imageRef}
-        src={sea}
+        src={photo}
         alt=""
         fill
         sizes={sizes}

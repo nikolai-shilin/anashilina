@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import nastya from "@/assets/nastya.jpg";
+import seaEvening from "@/assets/sea-evening.jpg";
+import seaSunset from "@/assets/sea-sunset.jpg";
 import { BookingLink } from "@/components/BookingLink";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { Sea } from "@/components/Sea";
@@ -45,7 +47,11 @@ export default function Home() {
           </div>
         </div>
         <div className="hero__sea">
-          <Sea sizes="(max-width: 820px) 100vw, 50vw" preload />
+          <Sea
+            photo={seaSunset}
+            sizes="(max-width: 820px) 100vw, 50vw"
+            preload
+          />
         </div>
       </div>
 
@@ -111,7 +117,7 @@ export default function Home() {
               за чёткость методов и убедительную доказательную базу.
             </p>
           </div>
-          <Sea sizes="(max-width: 820px) 100vw, 34vw" />
+          <Sea photo={seaEvening} sizes="(max-width: 820px) 100vw, 34vw" />
         </section>
 
         <section id="questions" className="questions" aria-label="Вопросы">
@@ -127,7 +133,7 @@ export default function Home() {
       </main>
 
       <footer id="contacts" className="contacts">
-        <Sea sizes="100vw" />
+        <Sea photo={seaEvening} sizes="100vw" />
         <h2 data-reveal>
           Хотите обсудить <em>свой запрос?</em>
         </h2>
