@@ -74,7 +74,12 @@ function createProgram(gl: WebGL2RenderingContext) {
 
 /** Sets up the animated water on top of the photo. Returns a cleanup function. */
 function animateWater(canvas: HTMLCanvasElement, photo: HTMLImageElement) {
-  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
+  const gl = canvas.getContext("webgl2", {
+    antialias: false,
+    alpha: false,
+    // Keeps the last frame on screen while the animation is paused.
+    preserveDrawingBuffer: true,
+  });
   const program = gl && createProgram(gl);
   if (!gl || !program) return () => {};
 
@@ -104,13 +109,15 @@ function animateWater(canvas: HTMLCanvasElement, photo: HTMLImageElement) {
 
   let frame = 0;
   let last = 0;
-  const draw = (now: number) => {
-    frame = requestAnimationFrame(draw);
-    if (now - last < 30) return; // about 30 fps is plenty for slow water
-    last = now;
-    gl.uniform1f(time, now / 1000);
+  const draw = () => {
+    last = performance.now();
+    gl.uniform1f(time, last / 1000);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     canvas.dataset.ready = "";
+  };
+  const loop = (now: number) => {
+    frame = requestAnimationFrame(loop);
+    if (now - last >= 30) draw(); // about 30 fps is plenty for slow water
   };
 
   const resize = new ResizeObserver(() => {
@@ -124,13 +131,13 @@ function animateWater(canvas: HTMLCanvasElement, photo: HTMLImageElement) {
       Math.min(1, ratio / photoRatio),
       Math.min(1, photoRatio / ratio),
     );
-    last = 0;
+    draw(); // resizing clears the canvas
   });
   resize.observe(canvas);
 
   const visibility = new IntersectionObserver(([entry]) => {
     cancelAnimationFrame(frame);
-    if (entry.isIntersecting) frame = requestAnimationFrame(draw);
+    if (entry.isIntersecting) frame = requestAnimationFrame(loop);
   });
   visibility.observe(canvas);
 

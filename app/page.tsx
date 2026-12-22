@@ -3,10 +3,12 @@ import type { CSSProperties } from "react";
 import nastya from "@/assets/nastya.jpg";
 import seaEvening from "@/assets/sea-evening.jpg";
 import seaSunset from "@/assets/sea-sunset.jpg";
-import { BookingLink } from "@/components/BookingLink";
+import { BookingDialog, BookingLink } from "@/components/Booking";
+import { Menu } from "@/components/Menu";
+import { Questions } from "@/components/Questions";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { Sea } from "@/components/Sea";
-import { audience, nav, questions } from "@/lib/site";
+import { audience, nav } from "@/lib/site";
 
 const order = (index: number) => ({ "--i": index }) as CSSProperties;
 
@@ -15,7 +17,8 @@ export default function Home() {
     <>
       <div className="hero">
         <div className="hero__content">
-          <header>
+          <header className="header">
+            <Menu />
             <nav className="nav" aria-label="Разделы">
               {nav.map(({ href, label }) => (
                 <a key={href} href={href}>
@@ -99,7 +102,7 @@ export default function Home() {
           <ul>
             {audience.map((text, index) => (
               <li key={text} data-reveal="line" style={order(index)}>
-                {text}
+                <span>{text}</span>
               </li>
             ))}
           </ul>
@@ -117,19 +120,12 @@ export default function Home() {
               за чёткость методов и убедительную доказательную базу.
             </p>
           </div>
-          <Sea photo={seaEvening} sizes="(max-width: 820px) 100vw, 34vw" />
+          <div className="approach__sea" data-reveal="curtain">
+            <Sea photo={seaEvening} sizes="(max-width: 820px) 100vw, 34vw" />
+          </div>
         </section>
 
-        <section id="questions" className="questions" aria-label="Вопросы">
-          {questions.map(({ title, answer }, index) => (
-            <article key={title} data-reveal style={order(index % 2)}>
-              <h3>{title}</h3>
-              {answer.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </article>
-          ))}
-        </section>
+        <Questions />
       </main>
 
       <footer id="contacts" className="contacts">
@@ -145,6 +141,7 @@ export default function Home() {
           <BookingLink variant="light">Записаться</BookingLink>
         </div>
       </footer>
+      <BookingDialog />
       <ScrollReveal />
     </>
   );

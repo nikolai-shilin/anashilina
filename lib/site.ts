@@ -1,9 +1,41 @@
 /**
- * Куда ведут кнопки «Записаться»: Telegram (https://t.me/…),
- * почта (mailto:…) или страница записи. Пока строка пустая,
- * кнопки прокручивают страницу к блоку «Контакты».
+ * Куда писать Насте. Пустой способ связи на сайте не показывается;
+ * пока пусты оба, окно записи сообщает, что запись скоро откроется.
  */
-export const BOOKING_URL = "";
+const TELEGRAM = ""; // имя пользователя без @
+const EMAIL = "";
+
+const FIRST_MESSAGE =
+  "Здравствуйте, Настя! Хочу записаться на первую встречу. Меня привело…";
+
+const text = encodeURIComponent(FIRST_MESSAGE);
+
+export type Contact = {
+  kind: "telegram" | "email";
+  name: string;
+  hint: string;
+  address: string;
+  href: string;
+};
+
+const allContacts: Contact[] = [
+  {
+    kind: "telegram",
+    name: "Telegram",
+    hint: "Откроется чат с готовым первым сообщением",
+    address: TELEGRAM && `@${TELEGRAM}`,
+    href: `https://t.me/${TELEGRAM}?text=${text}`,
+  },
+  {
+    kind: "email",
+    name: "Почта",
+    hint: `Откроется письмо на ${EMAIL}`,
+    address: EMAIL,
+    href: `mailto:${EMAIL}?subject=${encodeURIComponent("Первая встреча")}&body=${text}`,
+  },
+];
+
+export const contacts = allContacts.filter(({ address }) => address);
 
 export const nav = [
   { href: "#about", label: "Обо мне" },

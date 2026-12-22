@@ -13,7 +13,7 @@ export function ScrollReveal() {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0.12 },
     );
     document
       .querySelectorAll("[data-reveal]")
