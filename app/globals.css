@@ -96,19 +96,6 @@ a {
   object-position: top;
 }
 
-.sea canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 1.2s;
-}
-
-.sea canvas[data-ready] {
-  opacity: 1;
-}
-
 /* Button */
 
 .button {
@@ -919,10 +906,6 @@ a {
     animation: uncover 1.2s 0.15s var(--ease) both;
   }
 
-  .sea > :is(img, canvas) {
-    animation: drift 24s ease-in-out infinite alternate;
-  }
-
   .breath::before {
     animation: breathe 10s ease-in-out infinite;
   }
@@ -1058,15 +1041,6 @@ a {
   }
   to {
     clip-path: inset(0);
-  }
-}
-
-@keyframes drift {
-  from {
-    transform: scale(1.05);
-  }
-  to {
-    transform: scale(1.14) translate(-2.5%, -2%);
   }
 }
 
