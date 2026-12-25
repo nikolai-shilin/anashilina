@@ -138,7 +138,10 @@ export default function Home() {
         <div data-reveal style={order(2)}>
           <TelegramLink variant="light" />
           {telegramUrl && (
-            <p className="contacts__hint">Можно просто: «{FIRST_MESSAGE}»</p>
+            <p className="contacts__hint">
+              Можно просто: «{FIRST_MESSAGE}». Обычно отвечаю в течение трёх
+              часов.
+            </p>
           )}
         </div>
       </footer>
