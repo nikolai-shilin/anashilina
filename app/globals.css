@@ -423,6 +423,15 @@ a {
   justify-self: end;
 }
 
+.contacts .contacts__hint {
+  max-width: 236px;
+  margin-top: 14px;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+}
+
 /* Phone menu */
 
 .menu {

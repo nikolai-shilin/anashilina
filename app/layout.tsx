@@ -17,13 +17,21 @@ const sans = Manrope({
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const title = "Настя — психолог онлайн";
 const description =
-  "Психологическое консультирование онлайн. Место для тех, кто хочет научиться быть собой.";
+  "Психологическое консультирование онлайн. Встреча длится 55 минут и стоит $25.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
   title,
   description,
-  openGraph: { title, description, locale: "ru_RU", type: "website" },
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: "Настя, психолог",
+    locale: "ru_RU",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#f2f1ef" };

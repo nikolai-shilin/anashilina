@@ -8,7 +8,7 @@ import { Questions } from "@/components/Questions";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { Sea } from "@/components/Sea";
 import { TelegramLink } from "@/components/TelegramLink";
-import { audience, nav } from "@/lib/site";
+import { audience, FIRST_MESSAGE, nav, telegramUrl } from "@/lib/site";
 
 const order = (index: number) => ({ "--i": index }) as CSSProperties;
 
@@ -72,8 +72,9 @@ export default function Home() {
             <p data-reveal style={order(1)}>
               Я психолог. Сейчас я заканчиваю второе высшее образование
               в Петербургском институте экзистенциально-гуманистического
-              образования и начинаю практику. По первому образованию
-              я журналист.
+              образования и начинаю практику. Сложные случаи разбираю
+              с супервизором — психотерапевтом-наставником. По первому
+              образованию я журналист.
             </p>
             <p data-reveal style={order(2)}>
               Сама я в терапии около десяти лет. Я пошла учиться на психолога,
@@ -136,6 +137,9 @@ export default function Home() {
         </p>
         <div data-reveal style={order(2)}>
           <TelegramLink variant="light" />
+          {telegramUrl && (
+            <p className="contacts__hint">Можно просто: «{FIRST_MESSAGE}»</p>
+          )}
         </div>
       </footer>
       <ScrollReveal />
