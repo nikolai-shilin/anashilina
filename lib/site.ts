@@ -1,41 +1,13 @@
-/**
- * Куда писать Насте. Пустой способ связи на сайте не показывается;
- * пока пусты оба, окно записи сообщает, что запись скоро откроется.
- */
-const TELEGRAM = ""; // имя пользователя без @
-const EMAIL = "";
+/** Имя пользователя Насти в Telegram, без @. Пока пусто, кнопок на сайте нет. */
+const TELEGRAM = "";
 
+/** Уже набранное сообщение, которое увидит посетитель, открыв чат. */
 const FIRST_MESSAGE =
   "Здравствуйте, Настя! Хочу записаться на первую встречу. Меня привело…";
 
-const text = encodeURIComponent(FIRST_MESSAGE);
-
-export type Contact = {
-  kind: "telegram" | "email";
-  name: string;
-  hint: string;
-  address: string;
-  href: string;
-};
-
-const allContacts: Contact[] = [
-  {
-    kind: "telegram",
-    name: "Telegram",
-    hint: "Откроется чат с готовым первым сообщением",
-    address: TELEGRAM && `@${TELEGRAM}`,
-    href: `https://t.me/${TELEGRAM}?text=${text}`,
-  },
-  {
-    kind: "email",
-    name: "Почта",
-    hint: `Откроется письмо на ${EMAIL}`,
-    address: EMAIL,
-    href: `mailto:${EMAIL}?subject=${encodeURIComponent("Первая встреча")}&body=${text}`,
-  },
-];
-
-export const contacts = allContacts.filter(({ address }) => address);
+export const telegramUrl =
+  TELEGRAM &&
+  `https://t.me/${TELEGRAM}?text=${encodeURIComponent(FIRST_MESSAGE)}`;
 
 export const nav = [
   { href: "#about", label: "Обо мне" },
@@ -63,7 +35,7 @@ export const questions = [
   {
     title: "Останется ли наш разговор конфиденциальным?",
     answer: [
-      "Всё, что вы рассказываете на сессиях, остаётся между нами, кроме случаев, предусмотренных законом. Без деталей, по которым вас можно узнать, я могу обсудить ваш случай с супервизором. Это психотерапевт-наставник, который помогает мне расти в профессии и разбирать сложные случаи. Наши беседы с ним тоже конфиденциальны.",
+      "Всё, что вы рассказываете на сессиях, остаётся между нами. Без деталей, по которым вас можно узнать, я могу обсудить ваш случай с супервизором. Это психотерапевт-наставник, который помогает мне расти в профессии и разбирать сложные случаи. Наши беседы с ним тоже конфиденциальны.",
     ],
   },
   {

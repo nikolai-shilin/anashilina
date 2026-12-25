@@ -3,11 +3,11 @@ import type { CSSProperties } from "react";
 import nastya from "@/assets/nastya.jpg";
 import seaEvening from "@/assets/sea-evening.jpg";
 import seaSunset from "@/assets/sea-sunset.jpg";
-import { BookingDialog, BookingLink } from "@/components/Booking";
 import { Menu } from "@/components/Menu";
 import { Questions } from "@/components/Questions";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { Sea } from "@/components/Sea";
+import { TelegramLink } from "@/components/TelegramLink";
 import { audience, nav } from "@/lib/site";
 
 const order = (index: number) => ({ "--i": index }) as CSSProperties;
@@ -39,12 +39,9 @@ export default function Home() {
                 <em style={order(2)}>быть собой</em>
               </span>
             </h1>
-            <p className="hero__lead">
-              Психологическое консультирование онлайн. <br />
-              Место для тех, кто хочет научиться быть собой.
-            </p>
+            <p className="hero__lead">Психологическое консультирование онлайн</p>
             <div className="hero__action">
-              <BookingLink>Записаться на встречу</BookingLink>
+              <TelegramLink />
               <p>Онлайн · 55 минут · $25</p>
             </div>
           </div>
@@ -82,7 +79,7 @@ export default function Home() {
               Сама я в терапии около десяти лет. Я пошла учиться на психолога,
               потому что когда-то именно терапия изменила мою жизнь.
             </p>
-            <p data-reveal style={order(3)}>
+            <p className="about__promise" data-reveal style={order(3)}>
               Я не могу изменить вашу жизнь за вас, но могу сопроводить вас
               на этом пути.
             </p>
@@ -138,10 +135,9 @@ export default function Home() {
           и предложу удобное время для первой встречи.
         </p>
         <div data-reveal style={order(2)}>
-          <BookingLink variant="light">Записаться</BookingLink>
+          <TelegramLink variant="light" />
         </div>
       </footer>
-      <BookingDialog />
       <ScrollReveal />
     </>
   );

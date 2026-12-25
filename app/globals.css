@@ -269,6 +269,13 @@ a {
   margin-top: 14px;
 }
 
+.about__text .about__promise {
+  margin-top: 22px;
+  color: var(--accent);
+  font: italic 400 clamp(25px, 2.1vw, 30px) / 1.2 var(--font-serif), serif;
+  letter-spacing: 0;
+}
+
 /* Audience */
 
 .audience {
@@ -290,35 +297,26 @@ a {
 
 .audience ul {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 24px;
+  gap: 18px;
+  align-content: center;
   list-style: none;
 }
 
 .audience li {
   position: relative;
-  min-height: 91px;
-  padding: 18px 0 20px 28px;
-  font-size: 16px;
+  padding-left: 32px;
+  font-size: 18px;
   line-height: 1.5;
 }
 
 .audience li::before {
   content: "";
   position: absolute;
-  top: 30px;
+  top: 0.75em;
   left: 0;
-  width: 12px;
+  width: 14px;
   height: 1px;
   background: var(--accent);
-}
-
-.audience li:nth-child(-n + 4)::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 1px;
-  background: var(--line);
 }
 
 /* Approach */
@@ -423,132 +421,6 @@ a {
 
 .contacts > div:last-child {
   justify-self: end;
-}
-
-/* Booking panel: from the right on wide screens, from below on phones */
-
-.booking {
-  position: fixed;
-  inset: 0 0 0 auto;
-  width: min(480px, 100%);
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  border: 0;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.booking::backdrop {
-  background: rgb(18 32 35 / 0.55);
-}
-
-.booking__content {
-  position: relative;
-  min-height: 100%;
-  padding: 48px 40px;
-}
-
-.booking__close {
-  position: absolute;
-  top: 36px;
-  right: 36px;
-}
-
-.booking h2 {
-  max-width: 330px;
-  font-size: 44px;
-  line-height: 1;
-}
-
-.booking h2 em {
-  display: block;
-}
-
-.booking p {
-  margin-top: 16px;
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-.booking__options {
-  display: grid;
-  gap: 12px;
-  margin-top: 24px;
-  list-style: none;
-}
-
-.booking__options a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 88px;
-  padding: 16px 20px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: #fff;
-  transition:
-    border-color 0.25s,
-    transform 0.2s;
-}
-
-.booking__options a:active {
-  transform: scale(0.98);
-}
-
-.booking__options strong {
-  display: block;
-  font-size: 18px;
-}
-
-.booking__options small {
-  display: block;
-  margin-top: 3px;
-  color: #5a5551;
-  font-size: 14px;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-
-.booking__options .arrow {
-  color: var(--accent);
-}
-
-.booking .booking__note {
-  margin-top: 20px;
-  color: #5a5551;
-  font-size: 14px;
-}
-
-.booking__sent .button {
-  width: 100%;
-  margin-top: 28px;
-}
-
-.breath {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  margin: 22px 0 46px 22px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-}
-
-.breath::before {
-  content: "";
-  position: absolute;
-  inset: -22px;
-  z-index: -1;
-  border-radius: 50%;
-  background: #e9cfc2;
-}
-
-.booking__sent {
-  isolation: isolate;
 }
 
 /* Phone menu */
@@ -765,27 +637,16 @@ a {
 }
 
 @media (max-width: 560px) {
-  .audience ul {
-    grid-template-columns: 1fr;
-  }
-
-  .audience li {
-    min-height: 0;
-  }
-
-  .audience li:nth-child(5)::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 1px;
-    background: var(--line);
-  }
-
   .button {
     width: 100%;
     min-height: 56px;
     border-radius: 28px;
     font-size: 16px;
+  }
+
+  /* Keeps the line whole on the narrowest phones. */
+  .hero__lead {
+    font-size: min(16px, 4.1vw);
   }
 
   .hero__action p {
@@ -797,29 +658,6 @@ a {
     width: 100%;
   }
 
-  .booking {
-    inset: auto 0 0;
-    width: 100%;
-    height: auto;
-    max-height: 100dvh;
-    border-radius: 28px 28px 0 0;
-  }
-
-  .booking__content {
-    padding: 32px 24px 36px;
-  }
-
-  .booking__close {
-    top: 24px;
-    right: 24px;
-  }
-
-  .booking h2 {
-    max-width: 270px;
-    font-size: 38px;
-  }
-
-  .hero__lead br,
   .contacts p br {
     display: none;
   }
@@ -830,13 +668,8 @@ a {
     background-size: 100% 1px;
   }
 
-  .button:hover .arrow,
-  .booking__options a:hover .arrow {
+  .button:hover .arrow {
     transform: translateX(6px);
-  }
-
-  .booking__options a:hover {
-    border-color: var(--accent);
   }
 
   .button--accent:hover {
@@ -877,8 +710,7 @@ a {
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after,
-  *::backdrop {
+  *::after {
     transition: none !important;
   }
 }
@@ -906,32 +738,6 @@ a {
     animation: uncover 1.2s 0.15s var(--ease) both;
   }
 
-  .breath::before {
-    animation: breathe 10s ease-in-out infinite;
-  }
-
-  .breath path {
-    stroke-dasharray: 40;
-    animation: draw 0.6s 0.25s ease-out both;
-  }
-
-  .booking {
-    --away: translateX(100%);
-    transform: var(--away);
-    transition:
-      transform 0.42s var(--ease),
-      overlay 0.42s allow-discrete,
-      display 0.42s allow-discrete;
-  }
-
-  .booking[open] {
-    transform: none;
-
-    @starting-style {
-      transform: var(--away);
-    }
-  }
-
   .menu {
     opacity: 0;
     transition:
@@ -945,28 +751,6 @@ a {
 
     @starting-style {
       opacity: 0;
-    }
-  }
-
-  .booking::backdrop {
-    opacity: 0;
-    transition:
-      opacity 0.3s ease-out,
-      overlay 0.3s allow-discrete,
-      display 0.3s allow-discrete;
-  }
-
-  .booking[open]::backdrop {
-    opacity: 1;
-
-    @starting-style {
-      opacity: 0;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .booking {
-      --away: translateY(100%);
     }
   }
 }
@@ -987,8 +771,7 @@ a {
     transition-delay: calc(var(--i, 0) * 90ms + 50ms);
   }
 
-  [data-reveal="line"]::before,
-  [data-reveal="line"]::after {
+  [data-reveal="line"]::before {
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.5s var(--ease) calc(var(--i, 0) * 90ms);
@@ -1010,7 +793,6 @@ a {
   [data-reveal].is-visible:not([data-reveal="line"]),
   [data-reveal].is-visible > span,
   [data-reveal].is-visible::before,
-  [data-reveal].is-visible::after,
   [data-reveal="photo"].is-visible img {
     opacity: 1;
     transform: none;
@@ -1041,21 +823,5 @@ a {
   }
   to {
     clip-path: inset(0);
-  }
-}
-
-@keyframes breathe {
-  0%,
-  100% {
-    transform: scale(0.82);
-  }
-  40% {
-    transform: scale(1.12);
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 40;
   }
 }
