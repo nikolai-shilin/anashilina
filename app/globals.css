@@ -281,14 +281,22 @@ a {
 .audience {
   display: grid;
   grid-template-columns: 29.5% 1fr;
-  gap: 4.5%;
+  gap: 34px 4.5%;
+  align-items: first baseline;
   padding: 66px var(--gutter) 84px;
 }
 
-.audience p {
-  margin-top: 18px;
+/* Мысль «раньше казалось» стоит над заголовком, список начинается вровень с ним. */
+.audience__before {
+  grid-column: 1 / -1;
+  max-width: 29.5%;
   color: var(--ink-soft);
   font-size: 16px;
+}
+
+.audience__before p + p {
+  margin-top: 10px;
+  color: var(--ink);
 }
 
 .audience em {
@@ -298,7 +306,6 @@ a {
 .audience ul {
   display: grid;
   gap: 18px;
-  align-content: center;
   list-style: none;
 }
 
@@ -538,6 +545,10 @@ a {
   .audience {
     gap: 28px;
     padding-block: 56px;
+  }
+
+  .audience__before {
+    max-width: none;
   }
 
   .approach__sea {

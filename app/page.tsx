@@ -88,15 +88,16 @@ export default function Home() {
         </section>
 
         <section className="audience">
-          <div data-reveal>
-            <h2>
-              Терапия — пространство <em>для всех.</em>
-            </h2>
+          <div className="audience__before" data-reveal>
             <p>
               Когда-то мне казалось, что к психологу идут только те, кто глубоко
               ранен, пережил травму или у кого «проблемы».
             </p>
+            <p>А на деле оказалось, что это не так.</p>
           </div>
+          <h2 data-reveal style={order(1)}>
+            Терапия — пространство <em>для всех.</em>
+          </h2>
           <ul>
             {audience.map((text, index) => (
               <li key={text} data-reveal="line" style={order(index)}>
